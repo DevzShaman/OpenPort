@@ -19,6 +19,14 @@ try {
   if ($tools.result.tools.Count -ne 8) {throw 'MCP tools missing'}
   Add-Type -AssemblyName UIAutomationClient
   Add-Type -AssemblyName UIAutomationTypes
+  Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class FixtureDialog {
+ [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr parent,int id);
+ [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr window,uint msg,IntPtr w,IntPtr l);
+}
+"@
   foreach ($decision in @('7','6')) {
     $request=Start-Process $cli -NoNewWindow -ArgumentList "stop $port" -PassThru
     try {
@@ -32,9 +40,8 @@ try {
       $scope=[Windows.Automation.TreeScope]::Descendants
       $labels=$dialog.FindAll($scope,[Windows.Automation.Condition]::TrueCondition) | ForEach-Object {$_.Current.Name}
       if (($labels -join ' ') -notlike "*PID $($child.Id)?*" -or $child.HasExited) {throw 'Fixture identity mismatch'}
-      $condition=[Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::AutomationIdProperty,$decision)
-      $control=$dialog.FindFirst($scope,$condition)
-      $control.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()
+      $button=[FixtureDialog]::GetDlgItem($request.MainWindowHandle,[int]$decision)
+      if ($button -eq [IntPtr]::Zero -or ![FixtureDialog]::PostMessageW($button,0xF5,[IntPtr]::Zero,[IntPtr]::Zero)) {throw 'Test button unavailable'}
       if (!$request.WaitForExit(10000)) {throw 'Consent timeout'}
       if ($decision -eq '7' -and $child.HasExited) {throw 'Cancellation failed'}
       if ($decision -eq '6' -and !$child.WaitForExit(5000)) {throw 'Fixture still alive'}
@@ -42,3 +49,5 @@ try {
   }
   Write-Output 'Project, CLI, MCP, cancellation and force-stop checks passed'
 } finally {if (!$child.HasExited){$child.Kill()}}
+
+
