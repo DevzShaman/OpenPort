@@ -53,14 +53,8 @@ fn scan(
     Ok(json!({"rows":rows,"events":events}))
 }
 #[tauri::command]
-fn free(start: u16) -> Vec<u16> {
-    (start.max(1024)..=65535)
-        .filter(|&n| {
-            std::net::TcpListener::bind(("0.0.0.0", n)).is_ok()
-                && std::net::TcpListener::bind(("::", n)).is_ok()
-        })
-        .take(3)
-        .collect()
+fn free(start: u16) -> Result<Vec<u16>, String> {
+    monitor::free(start)
 }
 pub fn run() {
     tauri::Builder::default()

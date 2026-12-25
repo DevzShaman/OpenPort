@@ -36,7 +36,7 @@ try {
  await page.getByPlaceholder('Desired port').fill(port);
  await click('Check TCP');
  await page.getByText(/Bindable TCP ports/).waitFor();
- await capture('ports');
+ assert.ok(!(await page.getByText(/Bindable TCP ports/).innerText()).split('Bindable TCP ports: ')[1].split(' ·')[0].split(', ').includes(port)); await capture('ports');
  await page.locator('main select').selectOption('UDP');
  await page.getByText(/No matching endpoints/).waitFor();
  await click('Settings');
@@ -50,3 +50,4 @@ try {
  writeFileSync('captures/demo.gif',encoder.bytes());
  console.log('Live TCP, search, filters, pause, port alternatives and settings persistence passed');
 }finally{server.close();await browser.close()}
+

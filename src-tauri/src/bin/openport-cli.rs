@@ -23,11 +23,9 @@ fn run(name: &str, a: &Value) -> Result<Value, String> {
             .as_u64()
             .filter(|n| (1024..=65535).contains(n))
             .ok_or("Expected start 1024–65535")?;
-        return (start..=65535)
-            .find(|&n| {
-                std::net::TcpListener::bind(("0.0.0.0", n as u16)).is_ok()
-                    && std::net::TcpListener::bind(("::", n as u16)).is_ok()
-            })
+        return monitor::free(start as u16)?
+            .into_iter()
+            .next()
             .map(|n| json!({"port":n,"reserved":false}))
             .ok_or("No bindable port found".into());
     }

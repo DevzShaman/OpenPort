@@ -171,3 +171,31 @@ fn live_endpoints() {
         }
     }
 }
+pub fn free(start: u16) -> Result<Vec<u16>, String> {
+    let busy: std::collections::HashSet<_> = get_sockets_info(
+        AddressFamilyFlags::IPV4 | AddressFamilyFlags::IPV6,
+        ProtocolFlags::TCP,
+    )
+    .map_err(|e| e.to_string())?
+    .into_iter()
+    .filter_map(|s| match s.protocol_socket_info {
+        ProtocolSocketInfo::Tcp(t) => Some(t.local_port),
+        _ => None,
+    })
+    .collect();
+    Ok((start.max(1024)..=65535)
+        .filter(|n| {
+            !busy.contains(n)
+                && ["127.0.0.1", "::1", "0.0.0.0", "::"]
+                    .iter()
+                    .all(|addr| std::net::TcpListener::bind((*addr, *n)).is_ok())
+        })
+        .take(3)
+        .collect())
+}
+#[test]
+fn excludes_loopback() {
+    let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    let port = listener.local_addr().unwrap().port();
+    assert!(!free(port).unwrap().contains(&port));
+}
