@@ -1,7 +1,7 @@
 [package]
 default-run = 'openport'
 name = "openport"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local development server dashboard"
 authors = ["DevzShaman"]
 edition = "2024"
@@ -36,6 +36,7 @@ lto = "thin"
 opt-level = 3
 panic = "abort"
 strip = true
+
 
 
 

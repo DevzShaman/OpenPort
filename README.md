@@ -1,4 +1,4 @@
-<img src="public/mark.svg" width="72" alt="OpenPort">
+<img src="public/openport.png" width="72" alt="OpenPort">
 
 # OpenPort
 
@@ -7,7 +7,7 @@
 ![Windows CI](https://github.com/DevzShaman/OpenPort/actions/workflows/windows.yml/badge.svg)
 ![Stars](https://img.shields.io/github/stars/DevzShaman/OpenPort)
 ![Forks](https://img.shields.io/github/forks/DevzShaman/OpenPort)
-![License](https://img.shields.io/github/license/DevzShaman/OpenPort)
+[![License](https://img.shields.io/badge/license-Free_use_%C2%B7_No_resale-70491f)](LICENSE)
 ![Release](https://img.shields.io/github/v/release/DevzShaman/OpenPort?include_prereleases)
 ![Downloads](https://img.shields.io/github/downloads/DevzShaman/OpenPort/total)
 
@@ -20,6 +20,14 @@ A Windows 10/11 x64 developer preview. [Website](https://devzshaman.github.io/Op
 [**Download Windows setup · v0.1.0-preview.1**](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-Setup-x64.exe) · [MSI](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-x64.msi) · [Portable ZIP with CLI](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-Portable-x64.zip) · [Checksums](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/SHA256SUMS.txt)
 
 Unsigned preview. Read the [installation guide](docs/installation.md) and [troubleshooting notes](docs/troubleshooting.md). Cross-version upgrades remain unverified.
+
+## License
+
+From 0.2.0, OpenPort is source-available under the [Free Use and No Resale License](LICENSE). Personal and internal business use, modification and free redistribution are allowed. Selling copies, charging for access or bundling it in paid products requires written permission. The [original MIT terms](LICENSE-MIT-legacy.txt) remain in effect for the earlier preview.
+
+## Process controls
+
+Open **Ports**. For an eligible project runtime, choose **Pause** on Windows 11 to suspend its process, including every port it owns. Ports remain occupied. Choose **Continue** or quit OpenPort to release the suspension. **End** requests force termination with a native confirmation. Prefer your terminal for graceful shutdown. The header Pause button only stops dashboard refresh.
 
 ## Quick start
 
@@ -51,6 +59,7 @@ The Rust backend reads local socket and process metadata. The React dashboard re
 Build the CLI using the [integration guide](docs/MCP.md). Run `openport-cli list`, `openport-cli inspect 3000`, `openport-cli find-free`, `openport-cli projects`, `openport-cli duplicates`, `openport-cli doctor` or `openport-cli stop 3000`.
 
 See [architecture](ARCHITECTURE.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
+
 
 
 

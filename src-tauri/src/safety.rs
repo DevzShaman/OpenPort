@@ -74,7 +74,20 @@ fn validate(h: &OwnedHandle, expected: &str) -> Result<String, String> {
 }
 pub fn request(pid: u32, port: u16, token: &str) -> Result<String, String> {
     let h = open(pid, true).ok_or("Protected or inaccessible process")?;
-    let path = validate(&h, token)?;
+    confirm(&h, pid, port, token, false)?;
+    if unsafe { TerminateProcess(h.as_raw_handle(), 1) } == 0 {
+        return Err(std::io::Error::last_os_error().to_string());
+    }
+    Ok(format!("Force stop requested for PID {pid}"))
+}
+pub fn confirm(
+    h: &OwnedHandle,
+    pid: u32,
+    port: u16,
+    token: &str,
+    pause: bool,
+) -> Result<(), String> {
+    let path = validate(h, token)?;
     let rows = crate::monitor::scan(&mut sysinfo::System::new().map_err(|e| e.to_string())?)?;
     let row = rows
         .iter()
@@ -93,20 +106,29 @@ pub fn request(pid: u32, port: u16, token: &str) -> Result<String, String> {
         .filter(|r| r["pid"] == pid)
         .map(|r| &r["port"])
         .collect();
-    let msg = format!(
-        "Force stop PID {pid}?\n{path}\nProject: {}\nPorts: {ports:?}\n\nAll work in this process ends immediately. Unsaved data may be lost. Children may continue. This cannot be undone.\0",
-        row["project"]
-    );
+    let msg = if pause {
+        format!(
+            "Pause PID {pid}?\n{path}\nPorts: {ports:?}\n\nAll threads will pause. Ports remain occupied and clients may time out. Resume here or quit OpenPort to release this pause.\0"
+        )
+    } else {
+        format!(
+            "Force stop PID {pid}?\n{path}\nProject: {}\nPorts: {ports:?}\n\nAll work in this process ends immediately. Unsaved data may be lost. Children may continue. This cannot be undone.\0",
+            row["project"]
+        )
+    };
     let text: Vec<_> = msg.encode_utf16().collect();
-    let title: Vec<_> = "OpenPort • Confirm force stop\0".encode_utf16().collect();
+    let title: Vec<_> = (if pause {
+        "OpenPort • Confirm pause\0"
+    } else {
+        "OpenPort • Confirm force stop\0"
+    })
+    .encode_utf16()
+    .collect();
     if unsafe { MessageBoxW(std::ptr::null_mut(), text.as_ptr(), title.as_ptr(), 0x134) } != 6 {
         return Err("Cancelled".into());
     }
-    validate(&h, token)?;
-    if unsafe { TerminateProcess(h.as_raw_handle(), 1) } == 0 {
-        return Err(std::io::Error::last_os_error().to_string());
-    }
-    Ok(format!("Force stop requested for PID {pid}"))
+    validate(h, token)?;
+    Ok(())
 }
 #[test]
 fn protection() {

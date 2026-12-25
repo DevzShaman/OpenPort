@@ -1,21 +1,42 @@
-MIT License
+OpenPort Free Use and No Resale License 1.0
 
-Copyright (c) 2026 DevzShaman
+Copyright (c) 2026 DevzShaman. All rights reserved except as granted below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope
+This license applies to the OpenPort code, documentation, and artwork distributed
+with this notice, to the extent the licensor owns or controls those rights.
+Third-party components retain their respective licenses. Earlier versions
+released under MIT remain available under MIT. Nothing in this license revokes
+permissions already granted for those versions.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Permission
+Subject to these terms, you may use, run, study, copy, and modify OpenPort for
+any lawful purpose, including personal, educational, nonprofit, and internal
+business use. You may share source or binary copies, including modified versions,
+at no charge. Keep this license, copyright notices, and attribution with every
+copy. Clearly mark modified versions and identify significant changes. Distribute
+the covered portions under these same terms. Do not imply official endorsement.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. No resale
+Without separate written permission from DevzShaman you may not sell, rent,
+lease, commercially sublicense, charge for access to, or otherwise receive
+compensation for distributing OpenPort or a modified version. This includes
+paid downloads, paid bundles containing OpenPort, and hosting OpenPort as a
+paid service. You may charge for independent support or consulting if recipients
+can obtain the software freely without purchasing those services. Voluntary
+donations are allowed when access does not depend on payment. Selling products
+you develop using OpenPort is allowed when they do not include OpenPort.
+
+4. Legal exceptions
+This license does not limit fair use, fair dealing, or other rights granted
+by applicable law. It grants no trademark rights beyond identifying the origin
+of the software. Rights granted under this license end upon violation and are
+reinstated if the violation is cured within 30 days of notice.
+
+5. Disclaimer
+To the fullest extent allowed by law, the software is provided "as is", without
+warranty of any kind, including merchantability, fitness for a particular
+purpose, or noninfringement. The authors and copyright holders are not liable
+for claims, damages, or losses arising from the software or its use.
+
+Permission requests: https://github.com/DevzShaman/OpenPort/issues

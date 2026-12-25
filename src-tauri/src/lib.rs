@@ -1,4 +1,5 @@
 mod monitor;
+mod pause;
 mod safety;
 #[tauri::command]
 fn force_stop(pid: u32, port: u16, token: String) -> Result<String, String> {
@@ -13,6 +14,7 @@ fn scan(
     app: tauri::AppHandle,
     state: tauri::State<Mutex<(System, Vec<String>)>>,
     days: u32,
+    pauses: tauri::State<pause::Pauses>,
 ) -> Result<Value, String> {
     let mut s = state.lock().map_err(|_| "Monitor unavailable")?;
     let rows = monitor::scan(&mut s.0)?;
@@ -50,7 +52,7 @@ fn scan(
     if let Some(t) = app.tray_by_id("main") {
         let _ = t.set_tooltip(Some(format!("OpenPort • {} endpoints", rows.len())));
     }
-    Ok(json!({"rows":rows,"events":events}))
+    Ok(json!({"rows":rows,"events":events,"held":pauses.list(),"canPause":pause::available()}))
 }
 #[tauri::command]
 fn free(start: u16) -> Result<Vec<u16>, String> {
@@ -58,6 +60,7 @@ fn free(start: u16) -> Result<Vec<u16>, String> {
 }
 pub fn run() {
     tauri::Builder::default()
+        .manage(pause::Pauses::default())
         .manage(Mutex::new((
             System::new().expect("Windows process access"),
             Vec::<String>::new(),
@@ -97,7 +100,12 @@ pub fn run() {
                 .build(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![scan, free, force_stop])
+        .invoke_handler(tauri::generate_handler![
+            scan,
+            free,
+            force_stop,
+            pause::control
+        ])
         .run(tauri::generate_context!())
         .expect("OpenPort startup failed");
 }

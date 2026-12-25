@@ -24,7 +24,7 @@ async function capture(name){
  encoder.writeFrame(applyPalette(raw.data,palette),raw.info.width,raw.info.height,{palette,delay:1800});
 }
 try {
- await click('Refresh');
+ await click('Overview'); await click('Refresh');
  await search.fill(port);
  await page.locator('tbody tr').filter({hasText:'node.exe'}).first().waitFor();
  await click('Pause');
@@ -50,5 +50,6 @@ try {
  writeFileSync('captures/demo.gif',encoder.bytes());
  console.log('Live TCP, search, filters, pause, port alternatives and settings persistence passed');
 }finally{server.close();await browser.close()}
+
 
 
