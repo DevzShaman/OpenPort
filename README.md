@@ -11,15 +11,15 @@
 ![Release](https://img.shields.io/github/v/release/DevzShaman/OpenPort?include_prereleases)
 ![Downloads](https://img.shields.io/github/downloads/DevzShaman/OpenPort/total)
 
-A Windows 10/11 x64 developer preview. [Website](https://devzshaman.github.io/OpenPort/) · [Release status](https://github.com/DevzShaman/OpenPort/releases) · [Roadmap](ROADMAP.md)
+Windows 10/11 x64 · **Noncommercial use only. No resale.** [Website](https://devzshaman.github.io/OpenPort/) · [Release status](https://github.com/DevzShaman/OpenPort/releases) · [Roadmap](ROADMAP.md)
 
-![OpenPort inspecting a controlled Node server](site/overview.png)
+![OpenPort inspecting a controlled Node server](site/ports.png)
 
-![Dashboard demonstration](site/demo.gif) · [Port checker](site/ports.png) · [Light theme](site/settings.png)
+[Overview](site/overview.png) · [Processes](site/processes.png) · [Settings](site/settings.png) · [Watch the live demonstration](site/demo.gif)
 
-[**Download Windows setup · v0.1.0-preview.1**](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-Setup-x64.exe) · [MSI](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-x64.msi) · [Portable ZIP with CLI](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-Portable-x64.zip) · [Checksums](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/SHA256SUMS.txt)
+[**Download Windows setup · v0.2.0**](https://github.com/DevzShaman/OpenPort/releases/download/v0.2.0/OpenPort-Setup-x64.exe) · [MSI](https://github.com/DevzShaman/OpenPort/releases/download/v0.2.0/OpenPort-x64.msi) · [Portable ZIP with CLI](https://github.com/DevzShaman/OpenPort/releases/download/v0.2.0/OpenPort-Portable-x64.zip) · [Checksums](https://github.com/DevzShaman/OpenPort/releases/download/v0.2.0/SHA256SUMS.txt)
 
-Unsigned preview. Read the [installation guide](docs/installation.md) and [troubleshooting notes](docs/troubleshooting.md). Cross-version upgrades remain unverified.
+Unsigned Windows packages. Read the [installation guide](docs/installation.md) and [troubleshooting notes](docs/troubleshooting.md). The NSIS upgrade from 0.1.0-preview.1 is tested on a Windows runner.
 
 ## License
 
@@ -27,7 +27,9 @@ From 0.2.0, OpenPort is source-available under the [PolyForm Noncommercial Licen
 
 ## Process controls
 
-Open **Ports**. For an eligible project runtime, choose **Pause** on Windows 11 to suspend its process, including every port it owns. Ports remain occupied. Choose **Continue** or quit OpenPort to release the suspension. **End** requests force termination with a native confirmation. Prefer your terminal for graceful shutdown. The header Pause button only stops dashboard refresh.
+Open **Ports**. For an eligible project runtime, choose **Pause** on Windows 11 to suspend its process, including every port it owns. Ports remain occupied. Choose **Continue** or quit OpenPort to release the suspension. **End** requests force termination with a native confirmation. Prefer your terminal for graceful shutdown. The header Pause feed button only stops dashboard refresh.
+
+![Checking a port and viewing processes](site/demo.gif)
 
 ## Quick start
 
@@ -59,8 +61,3 @@ The Rust backend reads local socket and process metadata. The React dashboard re
 Build the CLI using the [integration guide](docs/MCP.md). Run `openport-cli list`, `openport-cli inspect 3000`, `openport-cli find-free`, `openport-cli projects`, `openport-cli duplicates`, `openport-cli doctor` or `openport-cli stop 3000`.
 
 See [architecture](ARCHITECTURE.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
-
-
-
-
-
