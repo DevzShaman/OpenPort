@@ -34,12 +34,13 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright-core@1.55.0 sharp@0.34.3 gifenc@1.0.3
       - shell: pwsh
         run: |
-          Expand-Archive artifacts/OpenPort-Portable-x64.zip D:\Dashboard
+          $installer=Start-Process "$PWD\artifacts\OpenPort-Setup-x64.exe" -ArgumentList "/S /D=D:\Dashboard" -PassThru -Wait
+          if ($installer.ExitCode) { throw "Setup failed" }
           $env:WEBVIEW2_USER_DATA_FOLDER='D:\OpenPort-WebView'
           $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=9333 --remote-debugging-address=127.0.0.1'
           $app=Start-Process D:\Dashboard\openport.exe -PassThru
           try {
-            for ($i=0;$i -lt 50;$i++){
+            for ($i=0;$i -lt 15;$i++){
               Start-Sleep 1
               if ($app.HasExited) { throw "App exited $($app.ExitCode)" }
               try { $pages=Invoke-RestMethod http://127.0.0.1:9333/json/list -TimeoutSec 2; if($pages){break} } catch {}
@@ -53,3 +54,4 @@ jobs:
         with:
           name: dashboard
           path: captures/
+
