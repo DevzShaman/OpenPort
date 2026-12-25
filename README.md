@@ -7,7 +7,7 @@
 ![Windows CI](https://github.com/DevzShaman/OpenPort/actions/workflows/windows.yml/badge.svg)
 ![Stars](https://img.shields.io/github/stars/DevzShaman/OpenPort)
 ![Forks](https://img.shields.io/github/forks/DevzShaman/OpenPort)
-[![License](https://img.shields.io/badge/license-Free_use_%C2%B7_No_resale-70491f)](LICENSE)
+[![License](https://img.shields.io/badge/license-Noncommercial_only-70491f)](LICENSE)
 ![Release](https://img.shields.io/github/v/release/DevzShaman/OpenPort?include_prereleases)
 ![Downloads](https://img.shields.io/github/downloads/DevzShaman/OpenPort/total)
 
@@ -23,7 +23,7 @@ Unsigned preview. Read the [installation guide](docs/installation.md) and [troub
 
 ## License
 
-From 0.2.0, OpenPort is source-available under the [Free Use and No Resale License](LICENSE). Personal and internal business use, modification and free redistribution are allowed. Selling copies, charging for access or bundling it in paid products requires written permission. The [original MIT terms](LICENSE-MIT-legacy.txt) remain in effect for the earlier preview.
+From 0.2.0, OpenPort is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Noncommercial use only. Commercial use and resale require separate permission. Preserve the [required notice](NOTICE) and license when redistributing. The [original MIT terms](LICENSE-MIT-legacy.txt) remain in effect for the earlier preview.
 
 ## Process controls
 
@@ -59,6 +59,7 @@ The Rust backend reads local socket and process metadata. The React dashboard re
 Build the CLI using the [integration guide](docs/MCP.md). Run `openport-cli list`, `openport-cli inspect 3000`, `openport-cli find-free`, `openport-cli projects`, `openport-cli duplicates`, `openport-cli doctor` or `openport-cli stop 3000`.
 
 See [architecture](ARCHITECTURE.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
+
 
 
 
