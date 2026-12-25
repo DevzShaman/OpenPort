@@ -1,4 +1,5 @@
 [package]
+default-run = 'openport'
 name = "openport"
 version = "0.1.0"
 description = "Local development server dashboard"
@@ -35,4 +36,5 @@ lto = true
 opt-level = 3
 panic = "abort"
 strip = true
+
 

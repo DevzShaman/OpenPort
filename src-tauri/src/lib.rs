@@ -1,4 +1,9 @@
 mod monitor;
+mod safety;
+#[tauri::command]
+fn force_stop(pid: u32, port: u16, token: String) -> Result<String, String> {
+    safety::request(pid, port, &token)
+}
 use serde_json::{Value, json};
 use std::sync::Mutex;
 use sysinfo::System;
@@ -98,7 +103,7 @@ pub fn run() {
                 .build(app)?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![scan, free])
+        .invoke_handler(tauri::generate_handler![scan, free, force_stop])
         .run(tauri::generate_context!())
         .expect("OpenPort startup failed");
 }

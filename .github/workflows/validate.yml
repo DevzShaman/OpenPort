@@ -1,0 +1,31 @@
+name: Validate packages
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Successful main Windows build run ID
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require trusted build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.run }}
+        run: |
+          if ($env:BUILD -notmatch '^\d+$') { throw 'Invalid run ID' }
+          $r=gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:BUILD" | ConvertFrom-Json
+          if ($r.head_branch -ne 'main' -or $r.event -ne 'push' -or $r.conclusion -ne 'success' -or $r.path -ne '.github/workflows/windows.yml') { throw 'Expected successful Windows main push' }
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-validation
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+          path: artifacts
+      - run: ./scripts/smoke.ps1

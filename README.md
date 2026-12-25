@@ -11,7 +11,7 @@
 ![Release](https://img.shields.io/github/v/release/DevzShaman/OpenPort?include_prereleases)
 ![Downloads](https://img.shields.io/github/downloads/DevzShaman/OpenPort/total)
 
-A read-only Windows 10/11 x64 developer preview. [Website](https://devzshaman.github.io/OpenPort/) · [Release status](https://github.com/DevzShaman/OpenPort/releases) · [Roadmap](ROADMAP.md)
+A Windows 10/11 x64 developer preview. [Website](https://devzshaman.github.io/OpenPort/) · [Release status](https://github.com/DevzShaman/OpenPort/releases) · [Roadmap](ROADMAP.md)
 
 ## Quick start
 
@@ -36,6 +36,11 @@ The Rust backend reads local socket and process metadata. The React dashboard re
 
 **Missing data?** Windows can restrict process details. Verify the endpoint with Get-NetTCPConnection or Get-NetUDPEndpoint. Check the protocol, clear filters and resume monitoring. Report mismatches with OS build and redacted reproduction steps.
 
-**Does it close servers?** This preview only inspects them. CLI, MCP and safe termination remain under development.
+**Does it close servers?** Only selected project runtimes qualify for force stop. A Windows dialog requires explicit approval. Unsaved work can be lost. Use your terminal for graceful shutdown first.
+
+## CLI and MCP
+
+Build the CLI using the [integration guide](docs/MCP.md). Run `openport-cli list`, `openport-cli inspect 3000`, `openport-cli find-free`, `openport-cli projects`, `openport-cli duplicates`, `openport-cli doctor` or `openport-cli stop 3000`.
 
 See [architecture](ARCHITECTURE.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
+

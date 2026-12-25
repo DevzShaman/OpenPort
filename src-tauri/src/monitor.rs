@@ -133,7 +133,7 @@ pub fn scan(sys: &mut System) -> Result<Vec<Value>, String> {
                 .filter(|c| pid != 0 && c.parent() == Some(Pid::from_u32(pid)))
                 .map(|c| json!([c.pid().as_u32(), c.name().to_string_lossy()]))
                 .collect();
-            rows.push(json!({"state":state,"pid":pid,"port":port,"address":addr,"protocol":proto,"name":p.map(|q|q.name().to_string_lossy()),"exe":p.and_then(|q|q.exe()),"started":p.map(|q|q.start_time()),"uptime":p.map(|q|q.run_time()),"ram":p.map(|q|q.memory()),"cpu":p.map(|q|q.cpu_usage()),"framework":framework,"project":project,"agent":agent,"tree":tree,"children":children,"arguments":p.and_then(|q|q.cmd().len().checked_sub(1))}));
+            rows.push(json!({"token":crate::safety::identity(pid),"state":state,"pid":pid,"port":port,"address":addr,"protocol":proto,"name":p.map(|q|q.name().to_string_lossy()),"exe":p.and_then(|q|q.exe()),"started":p.map(|q|q.start_time()),"uptime":p.map(|q|q.run_time()),"ram":p.map(|q|q.memory()),"cpu":p.map(|q|q.cpu_usage()),"framework":framework,"project":project,"agent":agent,"tree":tree,"children":children,"arguments":p.and_then(|q|q.cmd().len().checked_sub(1))}));
         }
     }
     for i in 0..rows.len() {
