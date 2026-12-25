@@ -1,0 +1,49 @@
+name: Dashboard verification
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Successful main Windows build run ID
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require trusted build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.run }}
+        run: |
+          if ($env:BUILD -notmatch '^\d+$') { throw 'Invalid run ID' }
+          $r=gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:BUILD" | ConvertFrom-Json
+          if ($r.head_branch -ne 'main' -or $r.event -ne 'push' -or $r.conclusion -ne 'success' -or $r.path -ne '.github/workflows/windows.yml') { throw 'Expected successful Windows main push' }
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-validation
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+          path: artifacts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts playwright-core@1.55.0 sharp@0.34.3 gifenc@1.0.3
+      - shell: pwsh
+        run: |
+          Expand-Archive artifacts/OpenPort-Portable-x64.zip D:\Dashboard
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=9333 --remote-debugging-address=127.0.0.1'
+          $app=Start-Process D:\Dashboard\openport.exe -PassThru
+          try {
+            Start-Sleep 10
+            node scripts/dashboard.mjs
+            if ($LASTEXITCODE) { throw 'Dashboard checks failed' }
+          } finally { if (!$app.HasExited) { [void]$app.CloseMainWindow() } }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard
+          path: captures/
