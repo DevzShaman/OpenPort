@@ -15,7 +15,11 @@ A Windows 10/11 x64 developer preview. [Website](https://devzshaman.github.io/Op
 
 ![OpenPort inspecting a controlled Node server](site/overview.png)
 
-[Watch the dashboard demo](site/demo.gif) · [Port checker](site/ports.png) · [Light theme](site/settings.png)
+![Dashboard demonstration](site/demo.gif) · [Port checker](site/ports.png) · [Light theme](site/settings.png)
+
+[**Download Windows setup · v0.1.0-preview.1**](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-Setup-x64.exe) · [MSI](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-x64.msi) · [Portable ZIP with CLI](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-Portable-x64.zip) · [Checksums](https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/SHA256SUMS.txt)
+
+Unsigned preview. Read the [installation guide](docs/installation.md) and [troubleshooting notes](docs/troubleshooting.md). Cross-version upgrades remain unverified.
 
 ## Quick start
 
@@ -47,5 +51,6 @@ The Rust backend reads local socket and process metadata. The React dashboard re
 Build the CLI using the [integration guide](docs/MCP.md). Run `openport-cli list`, `openport-cli inspect 3000`, `openport-cli find-free`, `openport-cli projects`, `openport-cli duplicates`, `openport-cli doctor` or `openport-cli stop 3000`.
 
 See [architecture](ARCHITECTURE.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
+
 
 

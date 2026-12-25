@@ -1,6 +1,7 @@
 # Roadmap
 
 - Validate Windows socket visibility across OS builds and limited accounts.
-- Gate stop requests behind native consent and pinned process handles.
-- Add CLI and local stdio MCP clients with the same policy.
-- Test upgrade, removal and portable distribution on clean Windows machines.
+- Add graceful shutdown and user-defined protections.
+- Extend CLI and MCP coverage for project grouping.
+- Verify upgrades between distinct releases on Windows 10 and 11.
+
