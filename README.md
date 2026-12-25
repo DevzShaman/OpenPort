@@ -1,5 +1,41 @@
+<img src="public/mark.svg" width="72" alt="OpenPort">
+
 # OpenPort
 
-Every port. Every process. One dashboard.
+**Every port. Every process. One dashboard.**
 
-Windows development preview by DevzShaman. Under active testing. No verified release yet.
+![Windows CI](https://github.com/DevzShaman/OpenPort/actions/workflows/windows.yml/badge.svg)
+![Stars](https://img.shields.io/github/stars/DevzShaman/OpenPort)
+![Forks](https://img.shields.io/github/forks/DevzShaman/OpenPort)
+![License](https://img.shields.io/github/license/DevzShaman/OpenPort)
+![Release](https://img.shields.io/github/v/release/DevzShaman/OpenPort?include_prereleases)
+![Downloads](https://img.shields.io/github/downloads/DevzShaman/OpenPort/total)
+
+A read-only Windows 10/11 x64 developer preview. [Website](https://devzshaman.github.io/OpenPort/) · [Release status](https://github.com/DevzShaman/OpenPort/releases) · [Roadmap](ROADMAP.md)
+
+## Quick start
+
+Open **Ports** and enter the port your server needs. Check TCP to probe alternatives. A successful bind is a point-in-time result and never reserves the port. Select an endpoint to inspect the executable, parent chain, children, working set and uptime. Treat project and editor matches as hints. A duplicate means different PIDs and ports with matching inferred project and runtime.
+
+## Building
+
+Install Git, Node.js 22.12+, stable Rust for MSVC, Visual Studio C++ Build Tools with the Windows SDK, and WebView2. In PowerShell run
+
+```powershell
+git clone https://github.com/DevzShaman/OpenPort.git
+cd OpenPort
+npm ci
+npm run tauri dev
+```
+
+For validation run `npm run build`, then `cargo test --manifest-path src-tauri/Cargo.toml`. To produce unsigned Windows packages run `npm run tauri build`. Review the source and publisher before installing. SmartScreen may warn about unsigned builds. Keep Windows security enabled.
+
+## Privacy and troubleshooting
+
+The Rust backend reads local socket and process metadata. The React dashboard receives argument counts, never complete argument lists. SQLite keeps timestamped endpoint changes. Set retention to zero and refresh to clear them. Manual update checks query GitHub. No telemetry or accounts.
+
+**Missing data?** Windows can restrict process details. Verify the endpoint with Get-NetTCPConnection or Get-NetUDPEndpoint. Check the protocol, clear filters and resume monitoring. Report mismatches with OS build and redacted reproduction steps.
+
+**Does it close servers?** This preview only inspects them. CLI, MCP and safe termination remain under development.
+
+See [architecture](ARCHITECTURE.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).

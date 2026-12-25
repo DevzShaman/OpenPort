@@ -41,11 +41,23 @@ pub fn scan(sys: &mut System) -> Result<Vec<Value>, String> {
     .map_err(|e| e.to_string())?;
     let mut rows = vec![];
     for socket in sockets {
-        let (proto, addr, port) = match socket.protocol_socket_info {
+        let (proto, addr, port, state) = match socket.protocol_socket_info {
             ProtocolSocketInfo::Tcp(t) if t.state == TcpState::Listen => {
-                ("TCP", t.local_addr, t.local_port)
+                ("TCP", t.local_addr, t.local_port, "Listening")
             }
-            ProtocolSocketInfo::Udp(u) => ("UDP", u.local_addr, u.local_port),
+            ProtocolSocketInfo::Tcp(t)
+                if t.state == TcpState::Unknown
+                    && t.remote_port == 0
+                    && t.remote_addr.is_unspecified() =>
+            {
+                (
+                    "TCP",
+                    t.local_addr,
+                    t.local_port,
+                    "Unknown · local endpoint",
+                )
+            }
+            ProtocolSocketInfo::Udp(u) => ("UDP", u.local_addr, u.local_port, "Bound"),
             _ => continue,
         };
         for pid in if socket.associated_pids.is_empty() {
@@ -121,7 +133,7 @@ pub fn scan(sys: &mut System) -> Result<Vec<Value>, String> {
                 .filter(|c| pid != 0 && c.parent() == Some(Pid::from_u32(pid)))
                 .map(|c| json!([c.pid().as_u32(), c.name().to_string_lossy()]))
                 .collect();
-            rows.push(json!({"pid":pid,"port":port,"address":addr,"protocol":proto,"name":p.map(|q|q.name().to_string_lossy()),"exe":p.and_then(|q|q.exe()),"started":p.map(|q|q.start_time()),"uptime":p.map(|q|q.run_time()),"ram":p.map(|q|q.memory()),"cpu":p.map(|q|q.cpu_usage()),"framework":framework,"project":project,"agent":agent,"tree":tree,"children":children,"arguments":p.and_then(|q|q.cmd().len().checked_sub(1))}));
+            rows.push(json!({"state":state,"pid":pid,"port":port,"address":addr,"protocol":proto,"name":p.map(|q|q.name().to_string_lossy()),"exe":p.and_then(|q|q.exe()),"started":p.map(|q|q.start_time()),"uptime":p.map(|q|q.run_time()),"ram":p.map(|q|q.memory()),"cpu":p.map(|q|q.cpu_usage()),"framework":framework,"project":project,"agent":agent,"tree":tree,"children":children,"arguments":p.and_then(|q|q.cmd().len().checked_sub(1))}));
         }
     }
     for i in 0..rows.len() {
