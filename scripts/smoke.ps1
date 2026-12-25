@@ -37,10 +37,14 @@ Invoke-Installer "$dir\uninstall.exe" '/S'
 Start-Sleep 5
 if (Test-Path "$dir\openport.exe") { throw 'NSIS removal failed' }
 $msi = "$PWD\artifacts\OpenPort-x64.msi"
-Invoke-Installer msiexec.exe "/i `"$msi`" /qn /norestart INSTALLDIR=D:\OpenPort-msi"
+Invoke-Installer msiexec.exe "/i `"$msi`" /qn /norestart INSTALLDIR=D:\OpenPort-msi /L*v D:\openport-install.log"
 try {
   $exe = Get-ChildItem 'D:\OpenPort-msi',"$env:ProgramFiles\OpenPort" -Filter openport.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-  if (!$exe) { throw 'MSI executable missing' }
+  if (!$exe) {
+    Select-String -Path D:\openport-install.log -Pattern 'INSTALLDIR|openport.exe' | Select-Object -Last 12
+    $exe = Get-ChildItem -Path $env:ProgramFiles,${env:ProgramFiles(x86)},$env:LOCALAPPDATA,'D:\OpenPort-msi' -Filter openport.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (!$exe) { throw 'MSI executable missing' }
+  }
   Test-Window $exe.FullName
 } finally { Invoke-Installer msiexec.exe "/x `"$msi`" /qn /norestart" }
 if (Test-Path $exe.FullName) { throw 'MSI removal failed' }

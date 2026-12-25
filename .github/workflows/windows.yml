@@ -2,7 +2,7 @@ name: Windows
 on:
   push:
     branches: [main]
-    paths-ignore: ['site/**', '**.md', '.github/workflows/pages.yml']
+    paths: ['src/**', 'src-tauri/**', 'public/**', 'package*.json', '*.ts', '*.html', '.github/workflows/windows.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -36,4 +36,5 @@ jobs:
         with:
           name: windows-validation
           path: artifacts/
+
 
