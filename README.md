@@ -13,6 +13,10 @@
 
 A Windows 10/11 x64 developer preview. [Website](https://devzshaman.github.io/OpenPort/) · [Release status](https://github.com/DevzShaman/OpenPort/releases) · [Roadmap](ROADMAP.md)
 
+![OpenPort inspecting a controlled Node server](site/overview.png)
+
+[Watch the dashboard demo](site/demo.gif) · [Port checker](site/ports.png) · [Light theme](site/settings.png)
+
 ## Quick start
 
 Open **Ports** and enter the port your server needs. Check TCP to probe alternatives. A successful bind is a point-in-time result and never reserves the port. Select an endpoint to inspect the executable, parent chain, children, working set and uptime. Treat project and editor matches as hints. A duplicate means different PIDs and ports with matching inferred project and runtime.
@@ -43,4 +47,5 @@ The Rust backend reads local socket and process metadata. The React dashboard re
 Build the CLI using the [integration guide](docs/MCP.md). Run `openport-cli list`, `openport-cli inspect 3000`, `openport-cli find-free`, `openport-cli projects`, `openport-cli duplicates`, `openport-cli doctor` or `openport-cli stop 3000`.
 
 See [architecture](ARCHITECTURE.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
+
 
