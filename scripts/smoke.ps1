@@ -33,6 +33,7 @@ Expand-Archive artifacts/OpenPort-Portable-x64.zip D:\OpenPort-portable
 Test-Window D:\OpenPort-portable\openport.exe
 Invoke-Installer "$PWD\artifacts\OpenPort-Setup-x64.exe" "/S /D=$dir"
 Test-Window "$dir\openport.exe"
+$installedHash=(Get-FileHash "$dir\openport.exe").Hash
 Invoke-Installer "$dir\uninstall.exe" '/S'
 Start-Sleep 5
 if (Test-Path "$dir\openport.exe") { throw 'NSIS removal failed' }
@@ -43,9 +44,12 @@ Invoke-Installer $old "/S /D=$dir"
 Test-Window "$dir\openport.exe"
 $before=(Get-FileHash "$dir\openport.exe").Hash
 Invoke-Installer "$PWD\artifacts\OpenPort-Setup-x64.exe" "/S /D=$dir"
-if((Get-FileHash "$dir\openport.exe").Hash -eq $before -or (Get-FileHash "$dir\openport.exe").Hash -ne (Get-FileHash D:\OpenPort-portable\openport.exe).Hash){throw 'Upgrade executable mismatch'}
+Start-Sleep 5
+$after=(Get-FileHash "$dir\openport.exe").Hash
+Write-Output "Previous $before Clean $installedHash Upgraded $after"
+if($after -eq $before -or $after -ne $installedHash){throw 'Upgrade executable mismatch'}
 Test-Window "$dir\openport.exe"
-Write-Output 'NSIS upgrade verified against current portable executable'
+Write-Output 'NSIS upgrade verified against clean installation'
 Invoke-Installer "$dir\uninstall.exe" '/S'
 Start-Sleep 5
 $msi = "$PWD\artifacts\OpenPort-x64.msi"
@@ -60,4 +64,5 @@ try {
   Test-Window $exe.FullName
 } finally { Invoke-Installer msiexec.exe "/x `"$msi`" /qn /norestart" }
 if (Test-Path $exe.FullName) { throw 'MSI removal failed' }
+
 
