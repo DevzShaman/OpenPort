@@ -1,4 +1,4 @@
-name: Publish tested preview
+name: Publish tested release
 on:
   workflow_dispatch:
     inputs:
@@ -45,7 +45,7 @@ jobs:
           run-id: ${{ inputs.run }}
           github-token: ${{ github.token }}
           path: artifacts
-      - name: Publish preview after checksum and version checks
+      - name: Publish release after checksum and version checks
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD: ${{ inputs.run }}
@@ -55,4 +55,4 @@ jobs:
           version=$(gh api "repos/$GITHUB_REPOSITORY/contents/src-tauri/tauri.conf.json?ref=$sha" --jq .content | base64 -d | jq -r .version)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           (cd artifacts && sha256sum -c SHA256SUMS.txt)
-          gh release create "v$version-preview.1" --target "$sha" --prerelease --title "OpenPort $version preview 1" --notes-file docs/preview.md artifacts/OpenPort-Setup-x64.exe artifacts/OpenPort-x64.msi artifacts/OpenPort-Portable-x64.zip artifacts/SHA256SUMS.txt
+          gh release create "v$version" --target "$sha" --title "OpenPort $version" --notes-file docs/preview.md artifacts/OpenPort-Setup-x64.exe artifacts/OpenPort-x64.msi artifacts/OpenPort-Portable-x64.zip artifacts/SHA256SUMS.txt
