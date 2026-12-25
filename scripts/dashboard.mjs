@@ -8,7 +8,7 @@ const {GIFEncoder, quantize, applyPalette}=gif;
 const server=createServer((req,res)=>res.end('OpenPort test'));
 await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
 const port=String(server.address().port);
-const browser=await chromium.connectOverCDP('http://127.0.0.1:9333',{timeout:20000});
+const browser=await chromium.connectOverCDP('http://127.0.0.1:'+(process.env.OPENPORT_TEST_PORT||9333),{timeout:20000});
 const page=browser.contexts()[0].pages()[0];
 page.setDefaultTimeout(20000);
 await page.setViewportSize({width:1220,height:760});
@@ -50,4 +50,5 @@ try {
  writeFileSync('captures/demo.gif',encoder.bytes());
  console.log('Live TCP, search, filters, pause, port alternatives and settings persistence passed');
 }finally{server.close();await browser.close()}
+
 

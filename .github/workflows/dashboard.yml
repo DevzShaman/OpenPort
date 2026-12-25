@@ -10,7 +10,7 @@ permissions:
   actions: read
 jobs:
   smoke:
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -37,15 +37,16 @@ jobs:
           $installer=Start-Process "$PWD\artifacts\OpenPort-Setup-x64.exe" -ArgumentList "/S /D=D:\Dashboard" -PassThru -Wait
           if ($installer.ExitCode) { throw "Setup failed" }
           $env:WEBVIEW2_USER_DATA_FOLDER='D:\OpenPort-WebView'
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=9333 --remote-debugging-address=127.0.0.1'
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=0 --remote-debugging-address=127.0.0.1'
           $app=Start-Process D:\Dashboard\openport.exe -PassThru
           try {
             for ($i=0;$i -lt 15;$i++){
               Start-Sleep 1
               if ($app.HasExited) { throw "App exited $($app.ExitCode)" }
-              try { $pages=Invoke-RestMethod http://127.0.0.1:9333/json/list -TimeoutSec 2; if($pages){break} } catch {}
+              $active=Get-ChildItem -Path D:\OpenPort-WebView -Recurse -Filter DevToolsActivePort -ErrorAction SilentlyContinue | Select-Object -First 1
+              if ($active) { $env:OPENPORT_TEST_PORT=(Get-Content $active.FullName -First 1); break }
             }
-            Get-Process openport,msedgewebview2 -ErrorAction SilentlyContinue | Select-Object Name,Id,MainWindowTitle
+            Get-Process openport,msedgewebview2 -ErrorAction SilentlyContinue | Select-Object Name,Id,MainWindowTitle | Format-Table | Out-String | Write-Host
             node scripts/dashboard.mjs
             if ($LASTEXITCODE) { throw 'Dashboard checks failed' }
           } finally { if (!$app.HasExited) { [void]$app.CloseMainWindow() } }
@@ -54,4 +55,5 @@ jobs:
         with:
           name: dashboard
           path: captures/
+
 
