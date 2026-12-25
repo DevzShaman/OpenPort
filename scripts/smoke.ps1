@@ -36,6 +36,18 @@ Test-Window "$dir\openport.exe"
 Invoke-Installer "$dir\uninstall.exe" '/S'
 Start-Sleep 5
 if (Test-Path "$dir\openport.exe") { throw 'NSIS removal failed' }
+$old='D:\previous-openport.exe'
+Invoke-WebRequest 'https://github.com/DevzShaman/OpenPort/releases/download/v0.1.0-preview.1/OpenPort-Setup-x64.exe' -OutFile $old
+if((Get-FileHash $old).Hash -ne '0294f229b8d6f621be64e031ab0e02c75e6ed1a7f946f9d9aa9c9a126516f215'){throw 'Previous installer checksum mismatch'}
+Invoke-Installer $old "/S /D=$dir"
+Test-Window "$dir\openport.exe"
+$before=(Get-FileHash "$dir\openport.exe").Hash
+Invoke-Installer "$PWD\artifacts\OpenPort-Setup-x64.exe" "/S /D=$dir"
+if((Get-FileHash "$dir\openport.exe").Hash -eq $before -or (Get-FileHash "$dir\openport.exe").Hash -ne (Get-FileHash D:\OpenPort-portable\openport.exe).Hash){throw 'Upgrade executable mismatch'}
+Test-Window "$dir\openport.exe"
+Write-Output 'NSIS upgrade verified against current portable executable'
+Invoke-Installer "$dir\uninstall.exe" '/S'
+Start-Sleep 5
 $msi = "$PWD\artifacts\OpenPort-x64.msi"
 Invoke-Installer msiexec.exe "/i `"$msi`" /qn /norestart INSTALLDIR=D:\OpenPort-msi /L*v D:\openport-install.log"
 try {

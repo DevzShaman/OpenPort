@@ -11,7 +11,7 @@ const port=String(server.address().port);
 const browser=await chromium.connectOverCDP('http://127.0.0.1:'+(process.env.OPENPORT_TEST_PORT||9333),{timeout:20000});
 const page=browser.contexts()[0].pages()[0];
 page.setDefaultTimeout(20000);
-await page.setViewportSize({width:1220,height:760});
+await page.setViewportSize({width:1480,height:830});
 const click=async name=>page.getByRole('button',{name,exact:true}).first().click();
 const search=page.getByLabel('Search',{exact:true});
 mkdirSync('captures',{recursive:true});
@@ -24,11 +24,11 @@ async function capture(name){
  encoder.writeFrame(applyPalette(raw.data,palette),raw.info.width,raw.info.height,{palette,delay:1800});
 }
 try {
- await click('Overview'); await click('Refresh');
+ await click('Settings'); await page.locator('main select').first().selectOption('Light'); await click('Overview'); await click('Refresh');
  await search.fill(port);
  await page.locator('tbody tr').filter({hasText:'node.exe'}).first().waitFor();
  await click('Pause');
- await capture('overview');
+ await click('Resume'); await page.mouse.move(0,0); await capture('overview');
  await click('Ports');
  await search.fill(port);
  await page.locator('main select').selectOption('TCP');
@@ -36,9 +36,14 @@ try {
  await page.getByPlaceholder('Desired port').fill(port);
  await click('Check TCP');
  await page.getByText(/Bindable TCP ports/).waitFor();
- assert.ok(!(await page.getByText(/Bindable TCP ports/).innerText()).split('Bindable TCP ports: ')[1].split(' ·')[0].split(', ').includes(port)); await capture('ports');
+ assert.ok(!(await page.getByText(/Bindable TCP ports/).innerText()).split('Bindable TCP ports: ')[1].split(' ·')[0].split(', ').includes(port)); await page.mouse.move(0,0); await capture('ports');
  await page.locator('main select').selectOption('UDP');
  await page.getByText(/No matching endpoints/).waitFor();
+ for(const nav of ['Processes','Projects','AI Agents','History']){
+  await click(nav);await search.fill(port);
+  await page.getByRole('heading',{name:nav,exact:true}).waitFor();
+  if(nav==='Processes')await capture('processes');
+ }
  await click('Settings');
  await page.locator('main select').first().selectOption('Light');
  await capture('settings');
@@ -50,6 +55,3 @@ try {
  writeFileSync('captures/demo.gif',encoder.bytes());
  console.log('Live TCP, search, filters, pause, port alternatives and settings persistence passed');
 }finally{server.close();await browser.close()}
-
-
-

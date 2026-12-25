@@ -1,0 +1,34 @@
+import {chromium} from 'playwright-core';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {writeFileSync,readFileSync} from 'node:fs';
+const name=resolve('heartbeat.cjs');
+writeFileSync(name,"require('net').createServer().listen(0,'127.0.0.1',function(){console.log(this.address().port)});setInterval(()=>require('fs').writeFileSync('heartbeat.txt',String(Date.now())),100)");
+const server=spawn(process.execPath,[name]);
+const wait=n=>new Promise(r=>setTimeout(r,n));
+let browser;
+try {
+const port=(await once(server.stdout,'data'))[0].toString().trim();
+browser=await chromium.connectOverCDP('http://127.0.0.1:'+process.env.OPENPORT_TEST_PORT);
+const page=browser.contexts()[0].pages()[0];
+page.setDefaultTimeout(18000);
+await page.getByRole('button',{name:'Ports',exact:true}).click();
+await page.getByRole('button',{name:'Refresh',exact:true}).click();
+await page.getByLabel('Search',{exact:true}).fill(port);
+const row=page.locator('tbody tr').filter({hasText:String(server.pid)});
+const pause=row.getByRole('button',{name:'Pause',exact:true});
+await pause.waitFor();
+if(await pause.isDisabled())throw Error("Runner lacks process state changes");
+const consent=spawn('pwsh',['-NoProfile','-File',resolve('pause-consent.ps1'),'-Owner',process.env.TEST_OWNER,'-Fixture',String(server.pid)],{stdio:'inherit'});
+const done=once(consent,'exit');
+await pause.click();
+assert.equal((await done)[0],0);
+const resume=row.getByRole('button',{name:'Continue',exact:true});
+await resume.waitFor();
+const beat=()=>readFileSync('heartbeat.txt','utf8');
+await wait(300);const stopped=beat();await wait(700);assert.equal(beat(),stopped);
+await resume.click();await pause.waitFor();await wait(600);assert.notEqual(beat(),stopped);
+console.log('Pause halted the controlled heartbeat and Continue restored it');
+}finally{server.kill();if(browser)await browser.close()}
