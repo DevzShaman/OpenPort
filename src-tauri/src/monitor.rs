@@ -147,7 +147,7 @@ fn live_endpoints() {
     for addr in ["127.0.0.1", "::1"] {
         let tcp = std::net::TcpListener::bind((addr, 0)).unwrap();
         let udp = std::net::UdpSocket::bind((addr, 0)).unwrap();
-        let rows = scan(&mut System::new()).unwrap();
+        let rows = scan(&mut System::new().expect("Windows process access")).unwrap();
         for (proto, port) in [
             ("TCP", tcp.local_addr().unwrap().port()),
             ("UDP", udp.local_addr().unwrap().port()),

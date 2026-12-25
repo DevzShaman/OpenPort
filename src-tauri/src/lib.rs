@@ -59,7 +59,10 @@ fn free(start: u16) -> Vec<u16> {
 }
 pub fn run() {
     tauri::Builder::default()
-        .manage(Mutex::new((System::new(), Vec::<String>::new())))
+        .manage(Mutex::new((
+            System::new().expect("Windows process access"),
+            Vec::<String>::new(),
+        )))
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_autostart::Builder::new().build())
         .setup(|app| {
