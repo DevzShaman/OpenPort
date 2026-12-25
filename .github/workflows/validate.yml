@@ -29,3 +29,4 @@ jobs:
           github-token: ${{ github.token }}
           path: artifacts
       - run: ./scripts/smoke.ps1
+      - run: ./scripts/agent-test.ps1

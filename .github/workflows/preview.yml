@@ -1,0 +1,58 @@
+name: Publish tested preview
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Successful main Windows build run ID
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require trusted build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.run }}
+        run: |
+          if ($env:BUILD -notmatch '^\d+$') { throw 'Invalid run ID' }
+          $r=gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:BUILD" | ConvertFrom-Json
+          if ($r.head_branch -ne 'main' -or $r.event -ne 'push' -or $r.conclusion -ne 'success' -or $r.path -ne '.github/workflows/windows.yml') { throw 'Expected successful Windows main push' }
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-validation
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+          path: artifacts
+      - run: ./scripts/smoke.ps1
+      - run: ./scripts/agent-test.ps1
+  publish:
+    needs: smoke
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-validation
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+          path: artifacts
+      - name: Publish preview after checksum and version checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.run }}
+        run: |
+          set -eu
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD" --jq .head_sha)
+          version=$(gh api "repos/$GITHUB_REPOSITORY/contents/src-tauri/tauri.conf.json?ref=$sha" --jq .content | base64 -d | jq -r .version)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          (cd artifacts && sha256sum -c SHA256SUMS.txt)
+          gh release create "v$version-preview.1" --target "$sha" --prerelease --title "OpenPort $version preview 1" --notes-file docs/preview.md artifacts/OpenPort-Setup-x64.exe artifacts/OpenPort-x64.msi artifacts/OpenPort-Portable-x64.zip artifacts/SHA256SUMS.txt
