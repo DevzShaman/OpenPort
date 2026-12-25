@@ -4,13 +4,14 @@ if (!(Test-Path $cli)) {throw 'Missing portable CLI'}
 $fixture='D:\fixture'
 New-Item -ItemType Directory $fixture | Out-Null
 '{}' | Set-Content "$fixture\package.json"
-"require('net').createServer().listen(0,'127.0.0.1',function(){console.log(this.address().port)})" | Set-Content "$fixture\server.js"
-$child=Start-Process node.exe -ArgumentList "$fixture\server.js" -RedirectStandardOutput "$fixture\port.txt" -PassThru
+"require('net').createServer().listen(0,'127.0.0.1',function(){require('fs').writeFileSync('D:/fixture/port.txt',String(this.address().port))})" | Set-Content "$fixture\server.js"
+$child=Start-Process node.exe -ArgumentList "$fixture\server.js" -PassThru
 try {
-  Start-Sleep 2
+  for ($i=0;$i -lt 50 -and !(Test-Path "$fixture\port.txt");$i++){Start-Sleep -Milliseconds 200}
   $port=[int](Get-Content "$fixture\port.txt" -First 1)
   if ($port -lt 1) {throw 'Fixture failed'}
   $rows=& $cli inspect $port | ConvertFrom-Json
+  Write-Output "Matched $($rows.name) PID $($rows.pid) project $($rows.project) framework $($rows.framework)"
   if ($rows.pid -ne $child.Id -or $rows.project -ne $fixture -or $rows.framework -ne 'node') {throw 'Unexpected project attribution'}
   $free=& $cli find-free $port | ConvertFrom-Json
   if (!$free.port -or $free.port -eq $port) {throw 'Invalid port recommendation'}
@@ -19,7 +20,7 @@ try {
   Add-Type -AssemblyName UIAutomationClient
   Add-Type -AssemblyName UIAutomationTypes
   foreach ($decision in @('7','6')) {
-    $request=Start-Process $cli -ArgumentList "stop $port" -PassThru
+    $request=Start-Process $cli -NoNewWindow -ArgumentList "stop $port" -PassThru
     try {
       for ($i=0;$i -lt 50;$i++) {
         Start-Sleep -Milliseconds 200
