@@ -4,12 +4,14 @@
 
 **Every port. Every process. One dashboard.**
 
-![Windows CI](https://github.com/DevzShaman/OpenPort/actions/workflows/windows.yml/badge.svg)
-![Stars](https://img.shields.io/github/stars/DevzShaman/OpenPort)
-![Forks](https://img.shields.io/github/forks/DevzShaman/OpenPort)
+[![Windows CI](https://github.com/DevzShaman/OpenPort/actions/workflows/windows.yml/badge.svg)](https://github.com/DevzShaman/OpenPort/actions/workflows/windows.yml)
+[![Stars](https://img.shields.io/github/stars/DevzShaman/OpenPort)](https://github.com/DevzShaman/OpenPort/stargazers)
+[![Forks](https://img.shields.io/github/forks/DevzShaman/OpenPort)](https://github.com/DevzShaman/OpenPort/forks)
 [![License](https://img.shields.io/badge/license-Noncommercial_only-70491f)](LICENSE)
-![Release](https://img.shields.io/github/v/release/DevzShaman/OpenPort?include_prereleases)
-![Downloads](https://img.shields.io/github/downloads/DevzShaman/OpenPort/total)
+[![Release](https://img.shields.io/github/v/release/DevzShaman/OpenPort?include_prereleases)](https://github.com/DevzShaman/OpenPort/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/DevzShaman/OpenPort/total)](https://github.com/DevzShaman/OpenPort/releases)
+
+Downloads count release files across all versions, including repeat downloads and checksums.
 
 Windows 10/11 x64 · **Noncommercial use only. No resale.** [Website](https://devzshaman.github.io/OpenPort/) · [Release status](https://github.com/DevzShaman/OpenPort/releases) · [Roadmap](ROADMAP.md)
 
