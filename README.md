@@ -48,9 +48,7 @@ npm ci
 npm run tauri dev
 ```
 
-For validation run 
-pm run build`, then `cargo test --manifest-path src-tauri/Cargo.toml`. To produce unsigned Windows packages run 
-pm run tauri build`. Review the source and publisher before installing. SmartScreen may warn about unsigned builds. Keep Windows security enabled.
+For validation run `npm run build`, then `cargo test --manifest-path src-tauri/Cargo.toml`. To produce unsigned Windows packages run `npm run tauri build`. Review the source and publisher before installing. SmartScreen may warn about unsigned builds. Keep Windows security enabled.
 
 ## Privacy and troubleshooting
 
