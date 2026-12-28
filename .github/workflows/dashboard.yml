@@ -28,7 +28,7 @@ jobs:
           run-id: ${{ inputs.run }}
           github-token: ${{ github.token }}
           path: artifacts
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: npm install --no-save --ignore-scripts playwright-core@1.55.0 sharp@0.34.3 gifenc@1.0.3
