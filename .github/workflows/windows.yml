@@ -32,7 +32,7 @@ jobs:
           Compress-Archive -Path src-tauri/target/release/openport.exe,src-tauri/target/release/openport-cli.exe,LICENSE,NOTICE,LICENSE-MIT-legacy.txt -DestinationPath artifacts/OpenPort-Portable-x64.zip
           Set-Location artifacts
           Get-FileHash * | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-validation
           path: artifacts/
