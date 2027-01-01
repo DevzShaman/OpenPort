@@ -22,7 +22,7 @@ jobs:
           if ($env:BUILD -notmatch '^\d+$') { throw 'Invalid run ID' }
           $r=gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:BUILD" | ConvertFrom-Json
           if ($r.head_branch -ne 'main' -or $r.event -ne 'push' -or $r.conclusion -ne 'success' -or $r.path -ne '.github/workflows/windows.yml') { throw 'Expected successful Windows main push' }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: windows-validation
           run-id: ${{ inputs.run }}
@@ -39,7 +39,7 @@ jobs:
       actions: read
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: windows-validation
           run-id: ${{ inputs.run }}
